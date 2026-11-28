@@ -1,5 +1,12 @@
 # Error analysis, held-out test set (n = 51: 20 malignant, 31 benign)
 
+Held-out test set (51 lesions, 20 malignant), thresholds fixed from cross-validation.
+
+The SVM missed 2 cancers and ResNet-18 missed 4; both missed the same two (BI-RADS 4b, 4c). No BI-RADS 5 cancer was missed.
+False alarms concentrated among BI-RADS 4a–5 benign lesions (9 of 19 for both models; specificity 53%).
+ResNet-18's four misses had probabilities of 0.15–0.27 against its 0.275 threshold, so the operating point is unstable at this sample size.
+Counts are descriptive only (n = 51).
+
 Predictions: final test predictions (`*_test.csv`). Thresholds: chosen on cross-validation for
 sensitivity >= 90% (SVM 0.224, ResNet-18 0.275), never on the test set. Script: `src/07_error_analysis.py`.
 
