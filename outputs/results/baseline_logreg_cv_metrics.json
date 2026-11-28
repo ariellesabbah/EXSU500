@@ -1,5 +1,5 @@
 {
-  "threshold": 0.2945579539944857,
+  "threshold": 0.29455795399448564,
   "n": 201,
   "n_malignant": 78,
   "auroc": {
