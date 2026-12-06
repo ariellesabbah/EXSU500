@@ -95,6 +95,27 @@ python src/06_compare_models.py
 
 Add `--final` to scripts 03–06 to score the held-out test set. See `GETTING_STARTED.md` for details.
 
+## Interface
+
+A public demo of the SVM model: https://breast-ultrasound-svm-demo-67vzqhejajsg57th5akyjx.streamlit.app/
+
+**Course prototype for research and educational purposes. Not a medical device. Not for clinical use.**
+
+The demo is hosted on Streamlit Community Cloud's free tier, which puts apps to sleep after
+12 hours without visitors. If you see "This app has gone to sleep", click "Yes, get this app back up!"
+and wait about a minute. It then works normally.
+
+Input: a breast ultrasound image and a black-and-white mask of the lesion (white lesion on black,
+same size), or one of the three bundled examples from the BrEaST-Lesions-USG dataset. Optionally,
+the pixel size in cm per pixel; if omitted, the lesion's physical size is replaced by the training median.
+Output: the estimated probability of malignancy, whether it is above the decision threshold that
+was frozen during development, the outline used, the 17 measurements for the lesion, and the
+model's overall feature importance.
+
+Limitations: the app cannot check that the mask outlines the lesion, so check the red outline.
+Trained on 201 lesions from one dataset, so results on other scanners or crops are unreliable.
+Source code and trained model: this repository (the demo is built by `src/08_train_demo_model.py`).
+
 ## Contributions (CRediT)
 
 *To be completed*
