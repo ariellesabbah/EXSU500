@@ -1,6 +1,6 @@
 # Getting started: benign vs malignant breast ultrasound
 
-This guide takes the team from an empty repository to a results table, one step at a time.
+This guide takes you from a fresh copy of the repository to the full results table, one step at a time.
 Run the scripts in order. Each one prints what it did and saves its output for the next.
 
 ```
@@ -14,41 +14,38 @@ src/
   04_classical_ml.py   model 2: random forest and SVM on handcrafted features
   05_cnn.py            model 3: fine-tuned ResNet-18 with Grad-CAM (needs a GPU)
   06_compare_models.py comparison table, ROC/PR curves, calibration plot
+  07_error_analysis.py missed cancers and false positives by BI-RADS
 ```
 
 ---
-
-## Step 0 - Put the code in your repository (data lead)
-
-1. Copy everything in this folder into your GitHub repository and commit it.
-   Each member should then commit their own changes from their own account,
-   because commit history is graded.
-2. Add an MIT licence (GitHub: *Add file > Create new file > LICENSE > Choose a licence template*).
-   MIT is compatible with the dataset's CC-BY 4.0 licence.
-3. `.gitignore` already keeps the dataset, model weights and checkpoints out of the repository.
 
 ## Step 1 - Download the data (data lead, ~10 min)
 
 1. Open the dataset page: <https://doi.org/10.7937/9WKK-Q141>
 2. Download the two files: the **images and masks (.zip)** and the **clinical data (.xlsx)**.
-3. Create the folder `data/raw/` in the project, unzip the images into it, and put the `.xlsx` next to them.
-   Folder names inside `data/raw/` do not matter; the script searches for the files.
+3. Create the folder `data/raw/` in the project and unzip the images into it.
+   Put the `.xlsx` file **directly in `data/raw/`**, not in a subfolder, or `01_prepare_data.py` will not find it.
+   The images can sit in a subfolder; the script searches for them.
 
 What you should have: 256 images named `case001.png` ... plus masks named `case001_tumor.png`.
 
 ## Step 2 - Set up the environment
 
 **Option A - Google Colab (recommended, free GPU).**
-Upload the project folder (with `data/raw/`) to your Google Drive, then in a new notebook:
+Upload the **whole** project folder (including `src/`, `outputs/`, `requirements.txt` and `data/raw/`)
+to your Google Drive. Then open `notebooks/run_on_colab.ipynb`, or in a new notebook run:
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
-%cd /content/drive/MyDrive/breast-us-classifier   # change to your folder
+%cd /content/drive/MyDrive/EXSU500_group_3   # change to your folder
 !pip install -q -r requirements.txt
 ```
 
-Set *Runtime > Change runtime type > T4 GPU* before Step 6.
+A new or restarted Colab session always starts in `/content`, so **rerun the `%cd` line after every
+restart**, or you will get `can't open file '/content/src/...'`.
+
+Set *Runtime > Change runtime type > T4 GPU* before Step 6. If the GPU stays on "Connecting", wait and retry.
 
 **Option B - your own computer.** With Python 3.10+:
 
@@ -116,6 +113,10 @@ Model weights are saved under `outputs/checkpoints/`, which is git-ignored.
 The Grad-CAM figure goes to `outputs/figures/`.
 
 If Colab disconnects, rerun the same command. Finished folds are reloaded, not retrained.
+A cuBLAS "no current CUDA context" warning during training is harmless.
+
+ResNet-18 results vary slightly between runs (GPU non-determinism): in our team's reruns, the
+cross-validation AUROC ranged from 0.858 to 0.873. The baselines, random forest and SVM reproduce exactly.
 
 ## Step 7 - Compare models (cross-validation)
 
@@ -127,7 +128,13 @@ Writes `outputs/results/comparison_cv.md` plus ROC/PR curves and a calibration p
 Use the cross-validation numbers to make every decision: which features, which input,
 which hyperparameters. All of these can change freely at this stage.
 
-## Step 8 - Score the test set ONCE (end of November, after everything is frozen)
+Then run the error analysis on the cross-validation predictions:
+
+```bash
+python src/07_error_analysis.py
+```
+
+## Step 8 - Score the test set ONCE (after everything is frozen)
 
 Only when the team agrees nothing else will change:
 
@@ -136,9 +143,11 @@ python src/03_baseline.py --final
 python src/04_classical_ml.py --final
 python src/05_cnn.py --final --gradcam
 python src/06_compare_models.py --final
+python src/07_error_analysis.py --pred-pattern "{stem}_test.csv" --tag test
 ```
 
-`comparison_test.md` is your manuscript's results table.
+`comparison_test.md` is the manuscript's results table, and `error_analysis_test.md` the error analysis.
+This step has already been done for the committed results; do not rerun it to change a model.
 If you change a model after seeing test results, say so honestly in the manuscript.
 Otherwise the test score is no longer an unbiased estimate, which is the leakage the spec penalises.
 
@@ -161,9 +170,11 @@ Two points to state as limitations:
 - The cross-validation estimates are slightly optimistic. The same folds pick the hyperparameters (classical models) and the stopping epoch (CNN). The test set is the unbiased number.
 - The data come from one country and 4 scanner types. An external test set such as BUS-BRA would show how well the model generalises.
 
-## Who does what (suggested)
+## Who did what
 
-- **Data lead:** Steps 1, 3, 4. Writes the data description and limitations.
-- **Modelling lead:** Steps 5 and 6. Tunes the feature set and CNN settings on CV.
-- **Writing lead:** Turns the printouts and figures into the Data and Methods sections. Keeps the model card up to date.
-- **Interface lead (optional bonus):** A Gradio app that loads the best checkpoint and shows the probability and Grad-CAM. It must carry the prototype notice
+- **Data lead (Arielle Sabbah):** Steps 1, 3, 4. Data description and limitations.
+- **Modelling lead (Altara Wiryadi):** Steps 5 to 8. Feature set, CNN settings, this guide.
+- **Interface lead (Sasha Socolow):** the Streamlit demo of the SVM (link in the README) and the error analysis.
+- **Writing lead (Yarden Aronson):** Data and Methods sections, manuscript and model card.
+
+All four members reproduced the pipeline by following this guide.
