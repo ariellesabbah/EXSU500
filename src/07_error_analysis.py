@@ -15,7 +15,7 @@ Run from the repository root.
 
   Final test predictions (replace the pattern with the real test file name; {stem} is filled in
   for each model: svm, cnn_resnet18_crop):
-      python src/07_error_analysis.py --pred-pattern "{stem}_test_predictions.csv" --tag test
+      python src/07_error_analysis.py --pred-pattern "{stem}_test.csv" --tag test
 
 Options:
   --results       folder with the CV files (*_cv_metrics.json, *_oof.csv)   [outputs/results]
