@@ -115,7 +115,8 @@ Counts are descriptive only, given n = 51.
 │   ├── 04_classical_ml.py
 │   ├── 05_cnn.py
 │   ├── 06_compare_models.py
-│   └── 07_error_analysis.py
+│   ├── 07_error_analysis.py
+│   └── 08_train_demo_model.py
 └── outputs/
     ├── results/           metric tables, predictions, error analysis (committed)
     └── figures/           ROC/PR, calibration, feature importance, Grad-CAM (committed)
@@ -172,8 +173,6 @@ minute. It then works normally.
   outline. The model was trained on 201 lesions from one dataset, so results on other scanners or image
   crops are unreliable.
 
-<!-- TODO: add the link to the demo's source code and trained model (the old README pointed to
-src/08_train_demo_model.py, which is not in this repository). -->
 
 ## Contributions (CRediT)
 
