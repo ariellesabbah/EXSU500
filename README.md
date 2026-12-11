@@ -156,6 +156,8 @@ Public demo of the SVM model: https://breast-ultrasound-svm-demo-67vzqhejajsg57t
 
 **Course prototype for research and educational purposes. Not a medical device. Not for clinical use.**
 
+Demo source code: the Streamlit app and trained model are in https://github.com/bl33porg/breast-ultrasound-svm-demo (streamlit_app.py, svm_demo.joblib); the script that trains the demo model is src/08_train_demo_model.py.
+
 The demo runs on Streamlit Community Cloud's free tier, which puts apps to sleep after 12 hours without
 visitors. If you see "This app has gone to sleep", click "Yes, get this app back up!" and wait about a
 minute. It then works normally.
