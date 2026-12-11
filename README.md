@@ -118,11 +118,11 @@ Source code and trained model: this repository (the demo is built by `src/08_tra
 
 ## Contributions (CRediT)
 
-*To be completed*
+YA: Writing - Original Draft, Writing - Review and Editing, Methodology, Investigation, Visualization. SRS: Writing - Original Draft, Writing - Review and Editing, Methodology, Investigation, Visualization. AW: Writing - Original Draft, Writing - Review and Editing, Methodology, Investigation, Visualization. AS: Writing - Original Draft, Writing - Review and Editing, Methodology, Investigation, Visualization
 
 ## Use of generative AI
 
-Claude (Anthropic) was used to draft starter code and that all code, results and citations were checked modified and are understood by the team.
+Claude (Anthropic) was used to draft starter code and all code, results and citations were checked modified and are understood by the team.
 
 ## Licence
 
