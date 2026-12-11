@@ -105,6 +105,9 @@ Counts are descriptive only, given n = 51.
 │       └── splits.csv     the fixed train/validation/test split (committed)
 ├── notebooks/
 │   └── run_on_colab.ipynb runs the whole pipeline on Google Colab
+├── reproduction/          independent reruns by team members
+│   ├── srs_2026-11-16/    rerun report with paired bootstrap comparisons (SRS)
+│   └── ya_colab/          rerun notes, executed notebook, Colab package versions (YA)
 ├── src/                   scripts, run in numbered order
 │   ├── common.py          shared settings, image loading, metrics
 │   ├── evaluate.py        shared cross-validation and test scoring
@@ -116,7 +119,7 @@ Counts are descriptive only, given n = 51.
 │   ├── 05_cnn.py
 │   ├── 06_compare_models.py
 │   ├── 07_error_analysis.py
-│   └── 08_train_demo_model.py
+│   └── 08_train_demo_model.py  trains and packages the SVM for the demo
 └── outputs/
     ├── results/           metric tables, predictions, error analysis (committed)
     └── figures/           ROC/PR, calibration, feature importance, Grad-CAM (committed)
@@ -147,9 +150,11 @@ See `GETTING_STARTED.md` for details.
 **Reproducibility check.** Each of the four team members independently re-ran the full pipeline on
 Google Colab, following `GETTING_STARTED.md`. The baselines, random forest and SVM reproduced the
 committed cross-validation results exactly. ResNet-18 varied from run to run: its cross-validation AUROC
-ranged from 0.858 to 0.873 across reruns, with heavily overlapping CIs (see `outputs/comparison_cv_rerun.md`).
+ranged from 0.858 to 0.873 across reruns, with heavily overlapping CIs (see `outputs/comparison_cv_rerun.md` and the reports in `reproduction/`).
 The likely causes are GPU non-determinism and differences in package versions. Because of this
 variability, we do not treat any difference between ResNet-18 and the SVM as established.
+The exact package versions from one Colab rerun are in `reproduction/ya_colab/requirements-colab-lock.txt`
+(the PyTorch versions there are Colab GPU builds; use `requirements.txt` on other computers).
 
 ## Interface
 
