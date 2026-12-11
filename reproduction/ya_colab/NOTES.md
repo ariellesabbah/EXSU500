@@ -25,12 +25,14 @@ The 51 held-out test cases were not evaluated.
 
 ## Saved files
 
-- notebooks/: executed Colab notebook
-- outputs/results/: rerun metrics, predictions, and comparison table
-- outputs/figures/: rerun graphs and interpretability figures
-- requirements-lock.txt: software versions used for this rerun
+All in this folder (`reproduction/ya_colab/`):
+
+- `reproduction_run.ipynb`: executed Colab notebook
+- `requirements-colab-lock.txt`: software versions used for this rerun
+- `NOTES.md`: these notes
 
 ## AI assistance
 
 ChatGPT assisted with navigating Colab and GitHub and drafting these
 reproduction notes.
+
